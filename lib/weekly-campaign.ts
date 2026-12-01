@@ -21,3 +21,6 @@ export function weeklyCampaign(now=new Date()){
  const week=Math.floor(monday/(7*day));
  return {id:new Date(monday).toISOString().slice(0,10),name:name||labels[((week%2)+2)%2],end:new Intl.DateTimeFormat('de-DE',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(sunday))};
 }
+
+// Actual selling price, rounded once per unit; no claim about historical prices.
+export function sellingPrice(cents:number){return Number.isSafeInteger(cents)&&cents>0?Math.max(1,Math.round(cents*90/100)):cents;}
