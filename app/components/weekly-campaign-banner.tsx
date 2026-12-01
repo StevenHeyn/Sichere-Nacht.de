@@ -9,5 +9,5 @@ export default function WeeklyCampaignBanner(){
  const [campaign,setCampaign]=useState<ReturnType<typeof weeklyCampaign>|null>(null);
  useEffect(()=>{const refresh=()=>setCampaign(weeklyCampaign());refresh();const id=setInterval(refresh,30000);return()=>clearInterval(id)},[]);
  if(!campaign||!['/','/shop','/konfigurator','/warenkorb'].some(p=>path===p||(p==='/shop'&&path.startsWith('/shop/'))))return null;
- return <aside aria-label="Wochenthema" style={{background:'#132b29',color:'#fff',textAlign:'center',padding:'12px 16px',lineHeight:1.5}}><strong>{campaign.name.replace(/-Deal$/,'-Woche')}</strong> · Aktuelles Wochenthema bis {campaign.end}, 23:59 Uhr. <span>Die nächste Themenwoche beginnt am Montag.</span></aside>;
+ return <aside aria-label="Aktuelle Themenwoche" style={{background:'#132b29',color:'#fff',textAlign:'center',padding:'12px 16px',lineHeight:1.5}}><strong>{campaign.name.replace(/-Deal$/,'-Woche')}</strong> · {campaign.end}, 23:59 Uhr: Ende des Wochenthemas. <span>Aktuelle Gerätepreise im Shop entdecken.</span></aside>;
 }
