@@ -1,9 +1,11 @@
 'use client';
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
+import {currentInvitation, clearInvitation, saveInvitation} from '../../lib/invitation-storage';
 
 export default function Login(){
  const [mode,setMode]=useState('login'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[privacy,setPrivacy]=useState(false),[message,setMessage]=useState(''),[isError,setIsError]=useState(false),[busy,setBusy]=useState(false),[invite,setInvite]=useState(''),[retryIn,setRetryIn]=useState(0),[confirmationPending,setConfirmationPending]=useState(false);
+ const [inviteSaved,setInviteSaved]=useState(false);
  const sendsEmail=mode==='signup'||mode==='reset'||mode==='resend_confirmation';
  useEffect(()=>{
   const p=new URLSearchParams(location.search);
@@ -11,10 +13,24 @@ export default function Login(){
   if(p.has('reset'))setMode('reset');
   if(p.has('recovery'))setMode('password');
   const i=p.get('invite');
-  if(i&&/^(vp_)?[a-f0-9]{64}$/.test(i)){sessionStorage.setItem('sn-vp-invite',i);setInvite(i);setMode('signup')}
+  const previous=currentInvitation();
+  if(i&&/^(vp_)?[a-f0-9]{64}$/.test(i)){
+   if(previous!==i)clearInvitation();
+   setInvite(i);setMode('signup');
+   setInviteSaved(i.startsWith('vp_') ? previous===i : saveInvitation(i));
+  } else if(previous){setInvite(previous);setInviteSaved(true)}
   if(p.has('error')){setIsError(true);setMessage('Der Bestätigungslink ist ungültig, abgelaufen oder wurde in einem anderen Browser geöffnet. Bitte fordere einen neuen Link an und öffne ihn im selben Browser.')}
  },[]);
  useEffect(()=>{if(retryIn<=0)return;const timer=setTimeout(()=>setRetryIn(n=>Math.max(0,n-1)),1000);return()=>clearTimeout(timer)},[retryIn]);
+ function chooseInvitation(yes:boolean){
+  if(yes&&!saveInvitation(invite)){
+   setIsError(true);setMessage('Dein Browser erlaubt die Speicherung nicht. Du kannst deinen Antrag ohne Werber stellen.');return;
+  }
+  if(!yes){clearInvitation();setInvite('')}
+  setInviteSaved(yes);
+  const url=new URL(location.href);url.searchParams.delete('invite');
+  history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+ }
  function changeMode(next:string){setMode(next);setMessage('');setIsError(false);setPassword('');setConfirmationPending(false)}
  async function submit(e:React.FormEvent){
   e.preventDefault();
@@ -42,7 +58,12 @@ export default function Login(){
    <p className="eyebrow">SICHERE NACHT · PARTNER</p>
    <h1>{mode==='signup'?'Dein Partnerkonto.':mode==='resend_confirmation'?'E-Mail bestätigen.':mode==='reset'?'Zugang wiederherstellen.':mode==='password'?'Neues Passwort.':'Willkommen zurück.'}</h1>
    <p>{mode==='signup'?'Erstelle dein Konto und bestätige anschließend deine E-Mail-Adresse. Danach vervollständigst du deinen Partnerantrag.':mode==='resend_confirmation'?'Fordere einen neuen Bestätigungslink für dein bestehendes Partnerkonto an.':mode==='reset'?'Gib die E-Mail-Adresse deines bestehenden Kontos ein. Wir senden dir einen Link, mit dem du ein neues Passwort festlegen kannst.':mode==='password'?'Wähle ein neues Passwort mit mindestens 12 Zeichen.':'Melde dich an, um deine Gebiete, Schulungen und Provisionen zu verwalten.'}</p>
-   {invite&&<p className="notice">{invite.startsWith('vp_')?'Du nutzt eine persönliche VP-Einladung. Dein Werber wird beim ersten Partnerantrag zugeordnet.':'Du nutzt eine Agentureinladung.'} Die Zuordnung erfolgt erst nach E-Mail-Bestätigung und eigener Antragstellung.</p>}
+   {invite && (invite.startsWith('vp_') ? <section className="notice" aria-label="Freiwillige Werberzuordnung">
+    <strong>{inviteSaved?'Persönliche Empfehlung gespeichert':'Persönliche Empfehlung merken?'}</strong>
+    <p>Mit deiner Zustimmung merken wir die Einladung in diesem Tab bis zum Absenden des Partnerantrags, längstens bis du den Tab schließt. Dein Werber kann dann deinen Namen und den Antragsstatus sehen und einen Bonus erhalten. Du kannst dich ohne Zuordnung bewerben.</p>
+    <div className="row"><button type="button" className="button secondary" onClick={()=>chooseInvitation(false)}>{inviteSaved?'Zuordnung entfernen':'Ohne Zuordnung fortfahren'}</button>{!inviteSaved&&<button type="button" className="button secondary" onClick={()=>chooseInvitation(true)}>Werber merken</button>}</div>
+    <Link href="/datenschutz">Datenschutzhinweise</Link>
+   </section> : <p className="notice">Du nutzt eine Agentureinladung. Die Zuordnung erfolgt nach E-Mail-Bestätigung und eigener Antragstellung.</p>)}
   </div>
   <form className="card" onSubmit={submit} aria-busy={busy}>
    {mode==='signup'&&confirmationPending?<div role="status" aria-live="polite">
