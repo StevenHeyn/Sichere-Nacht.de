@@ -1,12 +1,100 @@
+import type {ReactNode} from 'react';
 import Link from 'next/link';
 import {pageMetadata} from '../lib/seo';
-import {scenes} from '../lib/marketing-scenes';
-import {guides} from '../lib/advice-content';
+import HomeScene from './components/home-scene';
+import './home.css';
 export const metadata=pageMetadata('Sichere Nacht | Ajax-Alarmanlagen für Privat und Gewerbe','Ajax-Sicherheitssysteme verständlich zusammenstellen: für Wohnung, Haus und Gewerbe. Transparente Einzelpreise und optionale Montageanfrage in Hamburg.','');
-export default function Home(){return <main id="main-content"><section className="qualityHero"><div className="wrap"><div className="qualityHeroGrid"><div><p className="eyebrow">AJAX-SYSTEME. KLAR AUSGEWÄHLT.</p><h1>Sicherheit,<br/>die du <span className="accent">verstehst.</span></h1><p className="heroLead">Nicht möglichst viele Geräte. Sondern eine nachvollziehbare Ausstattung für deine Zugänge, Räume und deinen Alltag. Für dein Zuhause und dein Unternehmen.</p><div className="row"><Link className="button" href="/konfigurator">Meine Anlage zusammenstellen →</Link><Link className="button secondary" href="/shop">Produkte entdecken</Link></div><p className="note">Unverbindliche Orientierung. Besondere Objekte und Installationen brauchen eine fachliche Planung.</p></div><div className="heroProductStage"><img src="/ajax-images/38245.40.WH1.webp" alt="Ajax Hub 2 Plus als Zentrale eines Funk-Sicherheitssystems" width={380} height={300} fetchPriority="high"/><div className="stageStack"><img src="/ajax-images/119282.310.WH1.webp" alt="MotionCam als Beispiel für Fotoverifizierung" width={180} height={160}/><img src="/ajax-images/38099.03.WH1.webp" alt="DoorProtect für eine passende Tür- oder Fensteröffnung" width={180} height={160}/></div><p>Beispielgeräte. Kein festes Set und keine Aussage zur aktuellen Lieferbarkeit.</p></div></div><div className="valueStrip"><div><strong>Auswahl mit Erklärung</strong><span>Nutzen, Systembedarf und Grenzen erkennen.</span></div><div><strong>Preise nachvollziehen</strong><span>Einzelartikel, Umsatzsteuer und Versand getrennt sehen.</span></div><div><strong>Montage bewusst wählen</strong><span>Selbstmontage oder separate Anfrage im Raum Hamburg.</span></div></div></div></section>
- <section className="wrap section"><div className="sectionHeading"><p className="eyebrow">DEIN OBJEKT IST DER ANFANG</p><h2>Was möchtest du schützen?</h2><p>Wohnung, Haus und Gewerbe stellen unterschiedliche Anforderungen. Starte dort, wo du dich wiederfindest.</p></div><div className="audienceGrid">{[{slug:'wohnung',title:'Wohnung',text:'Eingang, erreichbare Fenster und die Räume, in denen Erkennung sinnvoll ist.',image:scenes.wohnung},{slug:'haus',title:'Haus',text:'Etagen, Keller, Terrasse und Außenhaut gemeinsam betrachten.',image:scenes.haus},{slug:'gewerbe',title:'Gewerbe',text:'Büro, Laden oder Lager mit passenden Bereichen und Benutzerrechten planen.',image:scenes.gewerbe}].map(a=><article className="audienceCard" key={a.slug}><img src={a.image.src} alt={a.image.alt} width={440} height={240} loading="lazy"/><div><h3>{a.title}</h3><p>{a.text}</p><Link href={'/alarmanlagen/'+a.slug} className="textLink">Passende Orientierung →</Link></div></article>)}</div></section>
- <section className="section band"><div className="wrap"><div className="sectionHeading"><p className="eyebrow">IN VIER SCHRITTEN</p><h2>Von deinem Grundriss zur Auswahl.</h2></div><div className="processGrid">{[['01','Objekt beschreiben','Räume, Etagen, zugängliche Türen und Fenster erfassen.'],['02','Schutz auswählen','Öffnungsmeldung, Bewegung und optionale Ergänzungen unterscheiden.'],['03','Auswahl prüfen','Mengen ändern, Systemgrenzen sehen und Gesamtpreis nachvollziehen.'],['04','Bewusst bestellen','Kaufart, Lieferbedingungen und Montageanfrage getrennt bestätigen.']].map(([n,h,t])=><article className="card" key={n}><span className="stepNumber">{n}</span><h3>{h}</h3><p>{t}</p></article>)}</div><div className="centerAction"><Link className="button" href="/konfigurator">Konfigurator starten</Link></div></div></section>
- <section className="wrap section"><div className="sectionHeading"><p className="eyebrow">WAS WIR DIR ZUSAGEN KÖNNEN</p><h2>Klare Informationen statt großer Sicherheitsversprechen.</h2></div><div className="grid"><article className="card"><h3>Ein Ansprechpartner für deinen Kauf</h3><p>Du bestellst bei Sichere-Nacht.de. Wir organisieren die Lieferung an deine Adresse und sind bei Fragen zu Bestellung, Rechnung und Kundenservice für dich da. Angaben zum rechtlichen Verkäufer findest du im Impressum und in den AGB.</p><Link href="/versand">Versandablauf verstehen →</Link></article><article className="card"><h3>Keine beliebigen Gerätemischungen</h3><p>Funk, Fibra, Fotoverifizierung und Video benötigen passende Komponenten. Wir zeigen Voraussetzungen und kennzeichnen offene Prüfungen.</p><Link href="/ratgeber/jeweller-fibra-vergleich">Systeme unterscheiden →</Link></article><article className="card"><h3>Unterstützung vor der Entscheidung</h3><p>Bei besonderen Grundrissen, Haustieren oder einer vorhandenen Anlage ist eine gezielte Rückfrage sinnvoller als ein geratenes Standardset.</p><Link href="/kontakt">Beratung anfragen →</Link></article></div><div className="contactBand"><p className="eyebrow">OPTIONALE INSTALLATION</p><h2>Montage in Hamburg und Umgebung anfragen.</h2><p>349 € brutto als aktueller Preisansatz, nach Prüfung von Standort und Umfang. Kein automatisch gebuchter Termin und keine ungeprüfte Pauschalzusage.</p><Link className="button secondary" href="/montage-hamburg">Bedingungen und Anfrage</Link></div></section>
- <section className="section band"><div className="wrap"><div className="sectionHeading"><p className="eyebrow">GUT INFORMIERT ENTSCHEIDEN</p><h2>Die Fragen, die vor dem Kauf zählen.</h2></div><div className="grid guideGrid">{Object.entries(guides).slice(0,4).map(([slug,g])=><article className="card" key={slug}><h3>{g.title}</h3><p>{g.description}</p><Link className="textLink" href={'/ratgeber/'+slug}>Antworten lesen →</Link></article>)}</div></div></section>
- <section className="wrap section"><div className="sectionHeading"><h2>Häufige Fragen</h2></div>{[['Ist eine Leitstelle enthalten?','Nein. Der Warenkauf enthält keine eigene Leitstellenaufschaltung. Eine externe Aufschaltung und mögliche laufende Kosten müssen gesondert vereinbart werden.'],['Kann ich alle Geräte selbst montieren?','Nein. Funkgeräte können für eine Selbstmontage geeignet sein; Funkprüfung, Befestigung und Herstelleranleitung bleiben wichtig. Fibra, Netzspannung, Wasserinstallation und besondere Objekte erfordern geeignete Fachplanung.'],['Ist die Anlage automatisch vom Versicherer anerkannt?','Das behaupten wir nicht. Anforderungen müssen mit dem Versicherer abgestimmt werden. Eine Zertifizierung eines einzelnen Geräts ist keine Freigabe der gesamten Installation.'],['Sind alle Katalogartikel sofort lieferbar?','Nein. Die tatsächliche Verfügbarkeit wird vor einer Lieferzusage geprüft. Eine Katalogposition oder ein Produktbild ist kein Lagerbestandsnachweis.']].map(([q,a])=><details className="faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}<div className="centerAction"><Link className="button" href="/konfigurator">Jetzt meine Auswahl planen</Link></div></section>
- </main>}
+
+const values=[
+ ['Auswahl mit Erklärung','Nutzen, Systembedarf und Grenzen jedes Geräts erkennen.'],
+ ['Preise nachvollziehen','Einzelartikel, Umsatzsteuer und Versand getrennt sehen.'],
+ ['Montage bewusst wählen','Selbst montieren oder separat im Raum Hamburg anfragen.']
+];
+const objects:{slug:string;title:string;text:string;link:string;icon:ReactNode}[]=[
+ {slug:'wohnung',title:'Wohnung',text:'Eingang, erreichbare Fenster und die Räume, in denen Erkennung sinnvoll ist.',link:'Orientierung für Wohnungen',icon:<><rect x="14" y="6" width="60" height="64"/><path d="M14 22h60M14 38h60M14 54h60M44 6v64"/><rect x="46" y="40" width="26" height="12" className="isLight"/></>},
+ {slug:'haus',title:'Haus',text:'Etagen, Keller, Terrasse und Außenhaut gemeinsam betrachten.',link:'Orientierung für Häuser',icon:<><path d="M10 34 44 6l34 28"/><path d="M18 28v42h52V28"/><path d="M38 70V50h12v20"/><rect x="24" y="36" width="10" height="10" className="isLight"/><rect x="54" y="36" width="10" height="10"/></>},
+ {slug:'gewerbe',title:'Gewerbe',text:'Büro, Laden oder Lager mit passenden Bereichen und Benutzerrechten planen.',link:'Orientierung für Gewerbe',icon:<><path d="M6 70h76M12 70V22h64v48"/><path d="M8 22l8-14h56l8 14"/><rect x="18" y="32" width="30" height="24" className="isLight"/><path d="M56 70V36h14v34"/></>}
+];
+const devices=[
+ {name:'Hub 2 Plus',image:'/ajax-images/38245.40.WH1.webp',width:680,height:680,alt:'Ajax Hub 2 Plus, weiße Zentrale',text:'Die Zentrale. Sie verbindet alle Melder und meldet Ereignisse an die App.',limit:'Braucht Strom und eine Verbindung über Ethernet, WLAN oder Mobilfunk.'},
+ {name:'DoorProtect',image:'/ajax-images/38099.03.WH1.webp',width:680,height:680,alt:'Ajax DoorProtect, weißer Öffnungsmelder',text:'Meldet, wenn eine Tür oder ein Fenster geöffnet wird.',limit:'Erkennt kein eingeschlagenes Glas, dafür gibt es eigene Glasbruchmelder.'},
+ {name:'MotionCam',image:'/ajax-images/119282.310.WH1.webp',width:226,height:205,alt:'Ajax MotionCam, weißer Bewegungsmelder mit Kamera',text:'Bewegungsmelder, der bei Alarm Fotos zur Überprüfung aufnimmt.',limit:'Fotoverifizierung funktioniert nur mit einer passenden Zentrale.'}
+];
+const steps=[
+ ['Objekt beschreiben','Räume, Etagen und zugängliche Türen und Fenster erfassen.'],
+ ['Schutz auswählen','Öffnungsmeldung, Bewegung und optionale Ergänzungen unterscheiden.'],
+ ['Auswahl prüfen','Mengen ändern, Systemgrenzen sehen, Gesamtpreis nachvollziehen.'],
+ ['Bewusst bestellen','Kaufart, Lieferbedingungen und Montageanfrage getrennt bestätigen.']
+];
+const promises=[
+ {title:'Ein Ansprechpartner für deinen Kauf',text:'Du bestellst bei Sichere-Nacht.de. Fragen, Rechnung und Kundenservice bleiben bei uns. Den rechtlichen Verkäufer nennen Impressum und AGB.',href:'/versand',link:'Versandablauf'},
+ {title:'Keine beliebigen Gerätemischungen',text:'Funk, Fibra, Fotoverifizierung und Video brauchen passende Komponenten. Wir zeigen die Voraussetzungen.',href:'/ratgeber/jeweller-fibra-vergleich',link:'Systeme unterscheiden'},
+ {title:'Rückfrage statt geratenem Standardset',text:'Bei besonderen Grundrissen, Haustieren oder einer vorhandenen Anlage beraten wir vor dem Kauf.',href:'/kontakt',link:'Beratung anfragen'}
+];
+const limits=[
+ ['Keine Leitstelle im Warenkauf','Eine Aufschaltung und mögliche laufende Kosten werden gesondert vereinbart.'],
+ ['Keine automatische Anerkennung durch Versicherer','Anforderungen stimmst du mit deinem Versicherer ab. Ein zertifiziertes Gerät ist keine Freigabe der ganzen Installation.'],
+ ['Keine Lieferzusage ohne Prüfung','Ein Produktbild ist kein Lagerbestand. Die Verfügbarkeit prüfen wir vor jeder Zusage.']
+];
+const questions:[string,ReactNode][]=[
+ ['Ist eine Leitstelle enthalten?',<>Nicht im Warenkauf enthalten. Eine Aufschaltung an eine Leitstelle vereinbarst du separat mit einem Anbieter; dabei können laufende Kosten entstehen. <Link href="/kontakt">Beratung anfragen</Link></>],
+ ['Kann ich alle Geräte selbst montieren?',<>Viele Funkmelder ja, zum Beispiel <span translate="no">DoorProtect</span> oder <span translate="no">MotionCam</span>, wenn du die Funkverbindung am Montageort prüfst und der Herstelleranleitung folgst. Fibra-Geräte, alles mit Netzspannung oder Wasseranschluss und besondere Objekte brauchen eine Fachplanung. <Link href="/montage-hamburg">Montage in Hamburg anfragen</Link></>],
+ ['Ist die Anlage automatisch vom Versicherer anerkannt?','Klär die Anforderungen vorher mit deinem Versicherer, denn eine automatische Anerkennung gibt es nicht. Ein zertifiziertes Gerät allein gibt nicht die ganze Installation frei. Nennt dein Versicherer konkrete Vorgaben, prüfen wir mit dir, welche Geräte dazu passen.'],
+ ['Sind alle Katalogartikel sofort lieferbar?',<>Wir prüfen die Verfügbarkeit, bevor wir dir eine Lieferung zusagen. Ein Artikel im Katalog heißt noch nicht, dass er auf Lager ist. <Link href="/versand">Versand und Bezahlung</Link></>]
+];
+
+function InfoIcon(){return <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4.5M8 11.2v.3"/></svg>}
+function CheckIcon(){return <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>}
+function DashIcon(){return <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg>}
+function PlusIcon(){return <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>}
+
+export default function Home(){return <main id="main-content" className="home">
+ <section className="homeHero homeNight" aria-labelledby="hero-title"><div className="homeWrap">
+  <div className="homeHeroGrid">
+   <div>
+    <h1 id="hero-title">Sicherheit, die du verstehst.</h1>
+    <p className="homeLead">Nicht möglichst viele Geräte, sondern eine nachvollziehbare Ausstattung für deine Türen, Fenster und Räume. Für dein Zuhause und dein Unternehmen.</p>
+    <div className="homeActions"><Link className="homeButton isLight" href="/konfigurator">Anlage planen</Link><Link className="homeButton isGhost" href="/shop">Produkte ansehen</Link></div>
+    <p className="homeSmall">Unverbindliche Orientierung. Besondere Objekte und Installationen brauchen eine fachliche Planung.</p>
+   </div>
+   <HomeScene/>
+  </div>
+  <div className="homeStrip">{values.map(([title,text])=><div key={title}><p className="homeStripTitle">{title}</p><p>{text}</p></div>)}</div>
+ </div></section>
+
+ <section className="homeSection" aria-labelledby="objects-title"><div className="homeWrap">
+  <div className="homeHeading"><h2 id="objects-title">Was möchtest du schützen?</h2><p>Wohnung, Haus und Gewerbe stellen unterschiedliche Anforderungen. Starte dort, wo du dich wiederfindest.</p></div>
+  <div className="homeObjects">{objects.map(o=><article key={o.slug}><svg viewBox="0 0 88 72" aria-hidden="true">{o.icon}</svg><h3>{o.title}</h3><p>{o.text}</p><Link href={'/alarmanlagen/'+o.slug}>{o.link}</Link></article>)}</div>
+ </div></section>
+
+ <section className="homeSection isWhite" aria-labelledby="devices-title"><div className="homeWrap">
+  <div className="homeHeading"><h2 id="devices-title">Drei Geräte, mit denen fast jede Anlage beginnt.</h2><p>Zu jedem Gerät steht dabei, was es kann und wo seine Grenze liegt. So stellst du nichts zusammen, was am Ende nicht zusammenpasst.</p></div>
+  <div className="homeDevices">{devices.map(d=><article key={d.name}><div className="homeDevicePhoto"><img src={d.image} alt={d.alt} width={d.width} height={d.height} loading="lazy"/></div><h3 translate="no">{d.name}</h3><p>{d.text}</p><p className="homeLimit"><InfoIcon/><span>{d.limit}</span></p></article>)}</div>
+  <p className="homeSmall homeDevicesNote">Beispielgeräte, kein festes Set. <Link href="/shop">Alle Produkte im Shop</Link></p>
+ </div></section>
+
+ <section className="homeSection" aria-labelledby="steps-title"><div className="homeWrap">
+  <div className="homeHeading"><h2 id="steps-title">Von deinem Grundriss zur Auswahl.</h2><p>Der Konfigurator führt dich Raum für Raum. Du siehst jederzeit, was du ausgewählt hast und was es kostet.</p></div>
+  <ol className="homeSteps">{steps.map(([title,text],i)=><li key={title}><div className="homeStepNumber" aria-hidden="true"><span>{i+1}</span></div><h3>{title}</h3><p>{text}</p></li>)}</ol>
+  <div className="homeStepsAction"><Link className="homeButton isInk" href="/konfigurator">Anlage planen</Link><p>Unverbindlich. Du bestellst erst, wenn du deine Auswahl bestätigst.</p></div>
+ </div></section>
+
+ <section className="homeSection isWhite" aria-labelledby="promises-title"><div className="homeWrap">
+  <div className="homeHeading"><h2 id="promises-title">Klare Zusagen statt großer Sicherheitsversprechen.</h2></div>
+  <div className="homeColumns">
+   <div><h3>Darauf kannst du dich verlassen</h3><ul className="homePoints">{promises.map(p=><li key={p.title}><CheckIcon/><div><strong>{p.title}</strong><p>{p.text}</p><Link href={p.href}>{p.link}</Link></div></li>)}</ul></div>
+   <div><h3>Was wir bewusst nicht versprechen</h3><ul className="homePoints isMuted">{limits.map(([title,text])=><li key={title}><DashIcon/><div><strong>{title}</strong><p>{text}</p></div></li>)}</ul></div>
+  </div>
+ </div></section>
+
+ <section className="homeSection homeMontage homeNight" aria-labelledby="montage-title"><div className="homeWrap homeMontageGrid">
+  <div><h2 id="montage-title">Montage in Hamburg und Umgebung.</h2><p>Du kannst selbst montieren oder die Installation separat anfragen. Wir prüfen Standort und Umfang, bevor wir einen Termin oder Preis zusagen.</p></div>
+  <div className="homePrice"><p className="homePriceValue">349 €</p><p>brutto als aktueller Preisansatz, nach Prüfung von Standort und Umfang. Kein automatisch gebuchter Termin.</p><Link className="homeButton isLight" href="/montage-hamburg">Montage anfragen</Link></div>
+ </div></section>
+
+ <section className="homeSection" aria-labelledby="faq-title"><div className="homeWrap">
+  <div className="homeHeading"><h2 id="faq-title">Häufige Fragen</h2></div>
+  <div className="homeFaq">{questions.map(([question,answer])=><details key={question}><summary>{question}<PlusIcon/></summary><p>{answer}</p></details>)}</div>
+  <div className="homeClosing"><div><h2>Plane deine Anlage in Ruhe.</h2><p>Bei besonderen Grundrissen, Haustieren oder einer vorhandenen Anlage beraten wir dich vor dem Kauf.</p></div><div className="homeActions"><Link className="homeButton isInk" href="/konfigurator">Anlage planen</Link><Link className="homeButton isLine" href="/kontakt">Beratung anfragen</Link></div></div>
+ </div></section>
+</main>}
